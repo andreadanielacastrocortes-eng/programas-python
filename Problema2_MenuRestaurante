@@ -1,0 +1,72 @@
+#############################################################################
+# Nombre del estudiante: Andrea Daniela Castro Cortes
+# Grupo:213022_698
+# Programa: Ingeniería en inteligencia artificial y ciencia de datos
+# Curso: Fundamentos de programación
+# Codigo fuente: Autoría propia
+#############################################################################
+
+# Productos en promoción
+CATEGORIA_OBJETIVO = "Platos fuertes"
+UMBRAL = 30000
+DESCUENTO = 0.15
+
+# Matriz de productos: [nombre, categoria, precio_base]
+menu = [
+    ["Cazuela de mariscos", "Platos fuertes", 30000],
+    ["Camarones apanados", "Platos fuertes", 35000],
+    ["Mojarra frita", "Platos fuertes", 25000],
+    ["Salmón al ajillo", "Platos fuertes", 40000],
+    ["Pasta a la marinera", "Platos fuertes", 25000],
+    ["Limonada", "Bebidas", 10000],
+]
+
+
+def precio_final(producto: list) -> int:
+    categoria = producto[1]
+    precio_base = producto[2]
+
+    if categoria == CATEGORIA_OBJETIVO and precio_base > UMBRAL:
+        return round(precio_base * (1 - DESCUENTO))
+    return precio_base
+
+
+def formato_pesos(valor: float | int) -> str:
+    texto = f"{round(valor):,.0f}".replace(",", ".")
+    return f"${texto}"
+
+
+def mostrar_menu(matriz: list) -> None:
+    ancho_total = 74
+    print("=" * ancho_total)
+    print("MENÚ RESTAURANTE CASA MAR - PROMOCIÓN DEL 15%")
+    print("=" * ancho_total)
+    print(f"Categoría en promoción: {CATEGORIA_OBJETIVO}")
+    print(f"Aplica para productos con precio mayor a {formato_pesos(UMBRAL)}")
+    print("=" * ancho_total)
+    print(f"{'Producto':<24}{'Categoría':<18}{'Precio base':>15}{'Precio final':>15}")
+    print("=" * ancho_total)
+
+    con_descuento = 0
+    for fila in matriz:
+        nombre, categoria, base = fila
+        final = precio_final(fila)
+
+        marca = ""
+        if final < base:
+            marca = " *"
+            con_descuento += 1
+
+        print(
+            f"{nombre:<24}{categoria:<18}"
+            f"{formato_pesos(base):>15}{formato_pesos(final):>15}{marca}"
+        )
+
+    print("=" * ancho_total)
+    print("* Producto con el 15% de descuento aplicado")
+    print(f"Productos con promoción: {con_descuento} de {len(matriz)}")
+    print("=" * ancho_total)
+
+
+if __name__ == "__main__":
+    mostrar_menu(menu)
